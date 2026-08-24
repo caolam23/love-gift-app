@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0710" />
+      <stop offset="50%" stop-color="#2a0d1e" />
+      <stop offset="100%" stop-color="#050509" />
+    </linearGradient>
+    <linearGradient id="roseGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d8d" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#db356d" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="250" fill="url(#roseGlow)" />
+  <path d="M400 550 C300 450, 200 350, 300 250 C360 190, 400 270, 400 270 C400 270, 440 190, 500 250 C600 350, 500 450, 400 550 Z" fill="#ff4d8d" opacity="0.4"/>
+  <text x="50%" y="700" text-anchor="middle" fill="#fff7fa" font-family="sans-serif" font-size="28" font-weight="600" letter-spacing="2">KỶ NIỆM BÊN NHAU</text>
+  <text x="50%" y="750" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="sans-serif" font-size="18">TODO: REPLACE WITH REAL PHOTO</text>
+</svg>

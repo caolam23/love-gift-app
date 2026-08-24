@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f0a17"/>
+      <stop offset="50%" stop-color="#3d142d"/>
+      <stop offset="100%" stop-color="#0b0710"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#g1)"/>
+  <circle cx="300" cy="300" r="180" fill="#ff4d8d" opacity="0.25"/>
+  <path d="M300 380 C230 300, 160 230, 230 160 C270 120, 300 180, 300 180 C300 180, 330 120, 370 160 C440 230, 370 300, 300 380 Z" fill="#ff9fc3" opacity="0.8"/>
+  <text x="50%" y="540" text-anchor="middle" fill="#fff7fa" font-family="sans-serif" font-size="24" font-weight="600">MEMORY 01</text>
+  <text x="50%" y="580" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="sans-serif" font-size="16">TODO: REPLACE WITH REAL PHOTO</text>
+</svg>

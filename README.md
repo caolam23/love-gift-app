@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ONLY FOR YOU — Interactive 3D Love Gift ♡
 
-## Getting Started
+Website mobile-first cinematic 3D thiết kế dành riêng cho người yêu thông qua mã QR.
 
-First, run the development server:
+---
+
+## 1. Hướng Dẫn Chạy Local
+
+Chạy các lệnh sau tại thư mục project:
 
 ```bash
+# Cài đặt dependencies
+npm install
+
+# Chạy server phát triển (Development)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở trình duyệt truy cập: `http://localhost:3000/for/for-you`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Thay Thế Ảnh Kỷ Niệm & Vòng Tay
 
-## Learn More
+Tất cả ảnh placeholder nằm tại thư mục `public/images/`:
 
-To learn more about Next.js, take a look at the following resources:
+- **Ảnh kỷ niệm 1:** `public/images/memories/memory-01.svg`
+- **Ảnh kỷ niệm 2:** `public/images/memories/memory-02.svg`
+- **Ảnh kỷ niệm 3:** `public/images/memories/memory-03.svg`
+- **Ảnh lắc bạc/vòng tay:** `public/images/gift/bracelet-placeholder.svg`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+*(Bạn có thể thay thế bằng file `.jpg`, `.png`, hoặc `.webp` của bạn và cập nhật đường dẫn tương ứng trong `data/defaultGift.ts`).*
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 3. Thêm Bài Hát Của Hai Người
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Đặt file nhạc MP3 của hai bạn vào đường dẫn sau:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`public/music/song.mp3`
+
+*(Nếu chưa có file nhạc, ứng dụng vẫn hoạt động bình thường ở chế độ yên tĩnh).*
+
+---
+
+## 4. Tùy Chỉnh Nội Dung & Lời Nhắn
+
+Toàn bộ thông tin cá nhân hóa (Tên, Lời chúc, Lời xin lỗi, Kỷ niệm, Timeline, Bí mật) nằm tập trung duy nhất tại file:
+
+`data/defaultGift.ts`
+
+**Ví dụ:**
+```ts
+export const defaultGift: GiftData = {
+  slug: "for-you",
+  recipientName: "Tên Người Yêu",
+  senderName: "Tên Của Bạn",
+  // ... Chỉnh sửa các trường văn bản tại đây
+};
+```
+
+---
+
+## 5. Kiểm Tra Bản Production
+
+```bash
+# Kiểm tra TypeScript
+npm run typecheck
+
+# Kiểm tra Linter
+npm run lint
+
+# Build bản Production
+npm run build
+
+# Chạy bản Production local
+npm start
+```
+
+---
+
+## 6. Hướng Dẫn Deploy Miễn Phí Lên Vercel
+
+### Cách 1: Qua Vercel CLI (Khuyên dùng - Nhanh nhất)
+```bash
+# Cài đặt Vercel CLI toàn cục
+npm install -g vercel
+
+# Đăng nhập và deploy bản xem thử
+vercel
+
+# Deploy bản chính thức (Production)
+vercel --prod
+```
+
+### Cách 2: Qua GitHub + Vercel Website
+1. Push toàn bộ mã nguồn lên repository trên GitHub của bạn.
+2. Truy cập [vercel.com](https://vercel.com) và đăng nhập.
+3. Bấm **"Add New"** -> **"Project"** -> Chọn Repository GitHub vừa tạo.
+4. Giữ nguyên mặc định (Framework: Next.js) và bấm **"Deploy"**.
+5. Sau khi deploy xong, bạn sẽ nhận được đường dẫn dạng: `https://your-gift-name.vercel.app`.
+
+---
+
+## 7. Tạo Mã QR Để In Ấn
+
+Sau khi đã deploy lên Vercel và có URL chính thức, chạy lệnh sau để tạo mã QR nét cao (1600x1600):
+
+```bash
+node scripts/generate-qr.mjs https://YOUR-DOMAIN.vercel.app/for/for-you
+```
+
+File QR sẽ được tạo tự động tại:
+`public/generated/love-gift-qr.png`
+
+*(Bạn cũng có thể xem tấm thiệp QR mẫu tại route: `http://localhost:3000/qr-card`).*
+
+---
+
+## 8. Kiểm Tra Trải Nghiệm Trước Khi In Thiệp
+
+Trước khi in mã QR để bỏ vào hộp quà:
+1. Thử quét mã QR bằng camera điện thoại thật (iPhone & Android).
+2. Thử nghiệm trên mạng Wi-Fi và mạng 4G/5G.
+3. Đảm bảo âm thanh, hiệu ứng 3D xoay hộp quà, vuốt mở thư và giữ 3 giây đọc bí mật hoạt động mượt mà.
